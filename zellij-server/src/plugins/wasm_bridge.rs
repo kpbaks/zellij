@@ -466,7 +466,7 @@ impl WasmBridge {
                 .insert(*plugin_id, (rows, columns));
         }
 
-        let first_plugin_id = *plugin_ids.get(0).unwrap(); // this is safe becaise the above
+        let first_plugin_id = *plugin_ids.get(0).unwrap(); // this is safe because the above
                                                            // methods always returns at least 1 id
         let mut loading_indication = LoadingIndication::new(run_plugin.location.to_string());
         self.start_plugin_loading_indication(&plugin_ids, &loading_indication);

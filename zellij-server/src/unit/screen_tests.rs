@@ -546,7 +546,7 @@ impl MockScreen {
         }
     }
     pub fn clone_session_metadata(&self) -> SessionMetaData {
-        // hack that only clones the clonable parts of SessionMetaData
+        // hack that only clones the cloneable parts of SessionMetaData
         let layout = Box::new(Layout::default()); // this is not actually correct!!
         SessionMetaData {
             senders: self.session_metadata.senders.clone(),

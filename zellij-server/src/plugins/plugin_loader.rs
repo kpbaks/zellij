@@ -411,7 +411,7 @@ impl<'a> PluginLoader<'a> {
         let plugin_config = running_plugin.store.data().plugin.clone();
         // prefer the explicitly given cwd, otherwise copy it from the running plugin
         // (when reloading a plugin, we want to copy it, when starting a new plugin instance from
-        // meomory, we want to reset it)
+        // memory, we want to reset it)
         let plugin_cwd = cwd.unwrap_or_else(|| running_plugin.store.data().plugin_cwd.clone());
         loading_indication.set_name(running_plugin.store.data().name());
         PluginLoader::new(

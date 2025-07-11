@@ -4806,7 +4806,7 @@ impl PermissionCache {
     }
 
     pub fn to_string(granted: &GrantedPermission) -> String {
-        let mut kdl_doucment = KdlDocument::new();
+        let mut kdl_document = KdlDocument::new();
 
         granted.iter().for_each(|(k, v)| {
             let mut node = KdlNode::new(k.as_str());
@@ -4819,11 +4819,11 @@ impl PermissionCache {
             });
 
             node.set_children(children);
-            kdl_doucment.nodes_mut().push(node);
+            kdl_document.nodes_mut().push(node);
         });
 
-        kdl_doucment.fmt();
-        kdl_doucment.to_string()
+        kdl_document.fmt();
+        kdl_document.to_string()
     }
 }
 
@@ -5108,88 +5108,88 @@ impl TabInfo {
         })
     }
     pub fn encode_to_kdl(&self) -> KdlDocument {
-        let mut kdl_doucment = KdlDocument::new();
+        let mut kdl_document = KdlDocument::new();
 
         let mut position = KdlNode::new("position");
         position.push(self.position as i64);
-        kdl_doucment.nodes_mut().push(position);
+        kdl_document.nodes_mut().push(position);
 
         let mut name = KdlNode::new("name");
         name.push(self.name.clone());
-        kdl_doucment.nodes_mut().push(name);
+        kdl_document.nodes_mut().push(name);
 
         let mut active = KdlNode::new("active");
         active.push(self.active);
-        kdl_doucment.nodes_mut().push(active);
+        kdl_document.nodes_mut().push(active);
 
         let mut panes_to_hide = KdlNode::new("panes_to_hide");
         panes_to_hide.push(self.panes_to_hide as i64);
-        kdl_doucment.nodes_mut().push(panes_to_hide);
+        kdl_document.nodes_mut().push(panes_to_hide);
 
         let mut is_fullscreen_active = KdlNode::new("is_fullscreen_active");
         is_fullscreen_active.push(self.is_fullscreen_active);
-        kdl_doucment.nodes_mut().push(is_fullscreen_active);
+        kdl_document.nodes_mut().push(is_fullscreen_active);
 
         let mut is_sync_panes_active = KdlNode::new("is_sync_panes_active");
         is_sync_panes_active.push(self.is_sync_panes_active);
-        kdl_doucment.nodes_mut().push(is_sync_panes_active);
+        kdl_document.nodes_mut().push(is_sync_panes_active);
 
         let mut are_floating_panes_visible = KdlNode::new("are_floating_panes_visible");
         are_floating_panes_visible.push(self.are_floating_panes_visible);
-        kdl_doucment.nodes_mut().push(are_floating_panes_visible);
+        kdl_document.nodes_mut().push(are_floating_panes_visible);
 
         if !self.other_focused_clients.is_empty() {
             let mut other_focused_clients = KdlNode::new("other_focused_clients");
             for client_id in &self.other_focused_clients {
                 other_focused_clients.push(*client_id as i64);
             }
-            kdl_doucment.nodes_mut().push(other_focused_clients);
+            kdl_document.nodes_mut().push(other_focused_clients);
         }
 
         if let Some(active_swap_layout_name) = self.active_swap_layout_name.as_ref() {
             let mut active_swap_layout = KdlNode::new("active_swap_layout_name");
             active_swap_layout.push(active_swap_layout_name.to_string());
-            kdl_doucment.nodes_mut().push(active_swap_layout);
+            kdl_document.nodes_mut().push(active_swap_layout);
         }
 
         let mut viewport_rows = KdlNode::new("viewport_rows");
         viewport_rows.push(self.viewport_rows as i64);
-        kdl_doucment.nodes_mut().push(viewport_rows);
+        kdl_document.nodes_mut().push(viewport_rows);
 
         let mut viewport_columns = KdlNode::new("viewport_columns");
         viewport_columns.push(self.viewport_columns as i64);
-        kdl_doucment.nodes_mut().push(viewport_columns);
+        kdl_document.nodes_mut().push(viewport_columns);
 
         let mut display_area_columns = KdlNode::new("display_area_columns");
         display_area_columns.push(self.display_area_columns as i64);
-        kdl_doucment.nodes_mut().push(display_area_columns);
+        kdl_document.nodes_mut().push(display_area_columns);
 
         let mut display_area_rows = KdlNode::new("display_area_rows");
         display_area_rows.push(self.display_area_rows as i64);
-        kdl_doucment.nodes_mut().push(display_area_rows);
+        kdl_document.nodes_mut().push(display_area_rows);
 
         let mut is_swap_layout_dirty = KdlNode::new("is_swap_layout_dirty");
         is_swap_layout_dirty.push(self.is_swap_layout_dirty);
-        kdl_doucment.nodes_mut().push(is_swap_layout_dirty);
+        kdl_document.nodes_mut().push(is_swap_layout_dirty);
 
         let mut selectable_tiled_panes_count = KdlNode::new("selectable_tiled_panes_count");
         selectable_tiled_panes_count.push(self.selectable_tiled_panes_count as i64);
-        kdl_doucment.nodes_mut().push(selectable_tiled_panes_count);
+        kdl_document.nodes_mut().push(selectable_tiled_panes_count);
 
         let mut selectable_floating_panes_count = KdlNode::new("selectable_floating_panes_count");
         selectable_floating_panes_count.push(self.selectable_floating_panes_count as i64);
-        kdl_doucment
+        kdl_document
             .nodes_mut()
             .push(selectable_floating_panes_count);
 
-        kdl_doucment
+        kdl_document
     }
 }
 
 impl PaneManifest {
-    pub fn decode_from_kdl(kdl_doucment: &KdlDocument) -> Self {
+    pub fn decode_from_kdl(kdl_document: &KdlDocument) -> Self {
         let mut panes: HashMap<usize, Vec<PaneInfo>> = HashMap::new();
-        for node in kdl_doucment.nodes() {
+        for node in kdl_document.nodes() {
             if node.name().to_string() == "pane" {
                 if let Some(pane_document) = node.children() {
                     if let Ok((tab_position, pane_info)) = PaneInfo::decode_from_kdl(pane_document)
@@ -5204,7 +5204,7 @@ impl PaneManifest {
         PaneManifest { panes }
     }
     pub fn encode_to_kdl(&self) -> KdlDocument {
-        let mut kdl_doucment = KdlDocument::new();
+        let mut kdl_document = KdlDocument::new();
         for (tab_position, panes) in &self.panes {
             for pane in panes {
                 let mut pane_node = KdlNode::new("pane");
@@ -5215,10 +5215,10 @@ impl PaneManifest {
                 pane.nodes_mut().push(position_node);
 
                 pane_node.set_children(pane);
-                kdl_doucment.nodes_mut().push(pane_node);
+                kdl_document.nodes_mut().push(pane_node);
             }
         }
-        kdl_doucment
+        kdl_document
     }
 }
 
@@ -5338,26 +5338,26 @@ impl PaneInfo {
         Ok((tab_position, pane_info))
     }
     pub fn encode_to_kdl(&self) -> KdlDocument {
-        let mut kdl_doucment = KdlDocument::new();
+        let mut kdl_document = KdlDocument::new();
         macro_rules! int_node {
             ($name:expr, $val:expr) => {{
                 let mut att = KdlNode::new($name);
                 att.push($val as i64);
-                kdl_doucment.nodes_mut().push(att);
+                kdl_document.nodes_mut().push(att);
             }};
         }
         macro_rules! bool_node {
             ($name:expr, $val:expr) => {{
                 let mut att = KdlNode::new($name);
                 att.push($val);
-                kdl_doucment.nodes_mut().push(att);
+                kdl_document.nodes_mut().push(att);
             }};
         }
         macro_rules! string_node {
             ($name:expr, $val:expr) => {{
                 let mut att = KdlNode::new($name);
                 att.push($val);
-                kdl_doucment.nodes_mut().push(att);
+                kdl_document.nodes_mut().push(att);
             }};
         }
 
@@ -5385,7 +5385,7 @@ impl PaneInfo {
             let mut cursor_coordinates_in_pane = KdlNode::new("cursor_coordinates_in_pane");
             cursor_coordinates_in_pane.push(cursor_x as i64);
             cursor_coordinates_in_pane.push(cursor_y as i64);
-            kdl_doucment.nodes_mut().push(cursor_coordinates_in_pane);
+            kdl_document.nodes_mut().push(cursor_coordinates_in_pane);
         }
         if let Some(terminal_command) = &self.terminal_command {
             string_node!("terminal_command", terminal_command.to_string());
@@ -5394,7 +5394,7 @@ impl PaneInfo {
             string_node!("plugin_url", plugin_url.to_string());
         }
         bool_node!("is_selectable", self.is_selectable);
-        kdl_doucment
+        kdl_document
     }
 }
 
